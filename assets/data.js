@@ -1,6 +1,6 @@
 /*
   Site content. Everything on the page is rendered from this file.
-  Snapshot of the public repositories at github.com/RyanBowie, taken 14 Nov 2026.
+  Selected public repositories at github.com/RyanBowie.
   Figures come from each repository's README or its published GitHub Pages report.
 */
 window.SITE = {
@@ -12,7 +12,7 @@ window.SITE = {
     avatar: 'assets/media/ryan-bowen.jpg',
     since: 2019
   },
-  snapshot: '2026-11-18',
+  snapshot: '2026-12-14',
 
   // Topics that scroll past in the marquee between the numbers and the repository list.
   topics: [
@@ -48,6 +48,27 @@ window.SITE = {
   },
 
   repos: [
+    {
+      name: 'bellweather',
+      title: 'Bellweather: Bramble & the Skyfish',
+      desc: 'A playable 3D cat adventure and an iterative world-building case study with GPT-6.3 Astra.',
+      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-14',
+      site: '/bellweather/',
+      feature: {
+        order: 0, kicker: 'Playable case study', stat: '30',
+        cap: 'skyfish to catch. Four bells to ring. One cat on the rooftops.',
+        blurb: 'What happens when Bramble leaves the Cat Benchmarks? Explore a harbour on four paws, help the locals and light the lantern festival. Built with GPT-6.3 Astra in GitHub Copilot, one round of playtesting at a time.',
+        facts: ['5 trails', '3.84 MiB standalone game', 'Keyboard, touch or gamepad'],
+        art: 'lanes', bg: '#c3a0ef', fg: '#180e27', alt: '#ffffff',
+        media: {
+          label: 'Bellweather · GPT-6.3 Astra',
+          tag: 'WebGL 2',
+          still: 'assets/media/bellweather-rooftops.jpg',
+          live: '/bellweather/play/',
+          foot: ['Bramble & the Skyfish', 'play now']
+        }
+      }
+    },
     {
       name: 'copilot-studio-load-test',
       title: 'How many people can use a Copilot Studio agent at once?',
