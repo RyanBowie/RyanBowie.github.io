@@ -57,8 +57,8 @@ window.SITE = {
       feature: {
         order: 0, kicker: 'Playable case study', stat: '30',
         cap: 'skyfish to catch. Four bells to ring. One cat on the rooftops.',
-        blurb: 'What happens when Bramble leaves the Cat Benchmarks? Explore a harbour on four paws, help the locals and light the lantern festival. Built with GPT-6.3 Astra in GitHub Copilot, one round of playtesting at a time.',
-        facts: ['5 trails', '3.84 MiB standalone game', 'Keyboard, touch or gamepad'],
+        blurb: 'What happens when Bramble leaves the Cat Benchmarks? Find Solaire’s bowl in the teahouse, rescue Odin’s teddy fish and light the lantern festival. Built with GPT-6.3 Astra in GitHub Copilot, one round of playtesting at a time.',
+        facts: ['5 trails, 7 side quests', '3.85 MiB standalone game', 'Keyboard, touch or gamepad'],
         art: 'lanes', bg: '#c3a0ef', fg: '#180e27', alt: '#ffffff',
         media: {
           label: 'Bellweather · GPT-6.3 Astra',
