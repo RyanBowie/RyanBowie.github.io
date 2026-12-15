@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0c0b'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235fed83'/%3E%3C/svg%3E">
 <link rel="preload" href="rb/fonts/MonaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=bramble-1">
 <script>
 (function () {
   var r = document.documentElement;
@@ -86,23 +86,28 @@
       </div>
     </div>
 
-    <div class="band" id="band" aria-hidden="true">
-      <div class="tiles" id="tiles"></div>
-      <svg class="gauge" id="gauge" viewBox="0 0 300 300">
-        <circle class="g-face" cx="150" cy="150" r="146"/>
-        <g id="g-arcs"></g>
-        <g id="g-ticks"></g>
-        <text class="g-unit" x="150" y="100" text-anchor="middle">CURSOR SPEED</text>
-        <g id="g-needle"><path class="g-needle" d="M144.5 156 150 40l5.5 116z"/></g>
-        <circle class="g-hub" cx="150" cy="150" r="14"/>
-        <circle class="g-pin" cx="150" cy="150" r="4"/>
-        <text class="g-read" id="g-read" x="150" y="226" text-anchor="middle">0000</text>
-        <text class="g-unit" x="150" y="246" text-anchor="middle">PX / S</text>
-      </svg>
-    </div>
-    <div class="band__cap">
-      <span class="mono band__read">cursor <b id="spd">0000</b> px/s <i></i> peak <b id="peak">0000</b></span>
-    </div>
+    <figure class="showcase" id="bramble">
+      <div class="showcase__screen">
+        <video id="bramble-preview" width="1280" height="400" muted loop playsinline preload="none"
+          poster="assets/media/bellweather.webp" src="assets/media/bellweather.mp4"
+          aria-label="Bramble, an orange tabby in a red scarf, leaps across the canal, catches skyfish and races onto a lantern-lit bridge."></video>
+        <button class="sbtn showcase__toggle" id="preview-toggle" type="button" aria-controls="bramble-preview" aria-label="Play preview" title="Play preview" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="play" d="M3 1.5 14 8 3 14.5Z"/>
+            <path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+          </svg>
+        </button>
+      </div>
+      <figcaption>
+        <div>
+          <span class="lab" id="preview-label">gameplay · 00:12</span>
+          <h3>Bramble &amp; the Skyfish</h3>
+        </div>
+        <a class="btn btn--accent" href="/bellweather/play/" data-explore="/bellweather/play/" data-label="Bellweather: Bramble &amp; the Skyfish">
+          <span>Play Bellweather</span><svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -241,6 +246,6 @@
 </footer>
 
 <script src="assets/data.js?v=bellweather-3"></script>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=bramble-1"></script>
 </body>
 </html>

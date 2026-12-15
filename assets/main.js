@@ -5,7 +5,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = motion.matches;
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -17,7 +18,6 @@
   const repoUrl = r => `${D.owner.github}/${r.name}`;
   const ARROW = '<svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   const ARROW_DOWN = '<svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v10.5M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const PALETTE = ['#583af7', '#ae85ff', '#f73678', '#c05200', '#bba00a', '#5fed83', '#180e27'];
   // project sites live on this domain at /<repo>/; when previewing elsewhere (localhost) load them from the live domain
   const SITE_BASE = /(^|\.)ryanbow230\.com$/.test(location.hostname) ? '' : 'https://ryanbow230.com';
   const siteHref = path => SITE_BASE + path;
@@ -221,122 +221,52 @@
     $$('[data-type], [data-scramble], [data-count], .rv').forEach(el => io.observe(el));
   }
 
-  /* ─────────────── bubbles band + gauge ─────────────── */
-  function initBand() {
-    const band = $('#band'), layer = $('#tiles');
-    let tiles = [], visible = false;
+  /* ─────────────── Bellweather gameplay ─────────────── */
+  function initShowcase() {
+    const video = $('#bramble-preview'), toggle = $('#preview-toggle');
+    let visible = false, requested = null;
 
-    const rnd = not => {
-      let c;
-      do { c = PALETTE[Math.random() * PALETTE.length | 0]; } while (not.includes(c));
-      return c;
+    const label = () => {
+      toggle.classList.toggle('is-playing', !video.paused);
+      toggle.title = video.paused ? 'Play preview' : 'Pause preview';
+      toggle.setAttribute('aria-label', toggle.title);
     };
-
-    /* a brick-laid mosaic of chat bubbles: tail on the right = sent, on the left = received */
-    const build = () => {
-      const W = band.clientWidth, H = band.clientHeight;
-      const rows = Math.max(3, Math.round(H / Math.max(60, Math.min(92, W / 13))));
-      const s = H / rows;
-      const maxCols = Math.ceil((W * 0.8) / s);
-      const grid = [];
-      const frag = document.createDocumentFragment();
-      tiles = [];
-      for (let r = 0; r < rows; r++) {
-        grid[r] = [];
-        const cols = maxCols - [0, 2, 1, 3, 1, 2][r % 6];
-        for (let c = -1; c < cols; c++) {
-          const up = r > 0 ? [grid[r - 1][c], grid[r - 1][c + (r % 2 ? 1 : -1)]] : [];
-          const bg = rnd([grid[r][c - 1], ...up]);
-          grid[r][c] = bg;
-          const t = document.createElement('i');
-          t.className = 'tile' + (Math.random() < 0.5 ? ' tile--in' : '');
-          const x = c * s + (r % 2 ? s / 2 : 0), y = r * s;
-          t._bg = bg;
-          t._c = rnd([bg]);
-          t.style.cssText = `--s:${(s + 0.6).toFixed(2)}px;translate:${x.toFixed(2)}px ${y.toFixed(2)}px;background-color:${bg};--c:${t._c};--d:${(c + 1) * 26 + r * 60}ms`;
-          t.appendChild(document.createElement('b'));
-          frag.appendChild(t);
-          tiles.push(t);
-        }
-      }
-      layer.textContent = '';
-      layer.appendChild(frag);
-    };
-
-    const recolor = (t, pop) => {
-      t._c = rnd([t._c, t._bg]);
-      t.style.setProperty('--c', t._c);
-      if (pop) {
-        t.classList.toggle('tile--in');
-        t.classList.add('pop');
-        clearTimeout(t._t);
-        t._t = setTimeout(() => t.classList.remove('pop'), 120);
+    const sync = () => {
+      // Scrolling away should suspend playback without undoing a manual pause.
+      const autoplay = !motion.matches && !navigator.connection?.saveData;
+      if (document.hidden || !visible || !(requested ?? autoplay)) {
+        video.pause();
+      } else if (video.paused) {
+        video.play().catch(err => {
+          if (err.name === 'AbortError' || !video.hasAttribute('src')) return; // paused or reverted to the poster
+          requested = false;
+          if (err.name !== 'NotAllowedError') console.warn('[site] preview playback failed:', err);
+          label();
+        });
       }
     };
 
-    build();
-    let lastW = band.clientWidth, rt;
-    addEventListener('resize', () => {
-      clearTimeout(rt);
-      rt = setTimeout(() => { if (Math.abs(band.clientWidth - lastW) > 24) { lastW = band.clientWidth; build(); } }, 150);
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    video.addEventListener('error', () => {
+      console.warn('[site] preview unavailable, showing still:', video.error);
+      requested = false;
+      toggle.hidden = true;
+      $('#preview-label').textContent = 'game still';
+      video.removeAttribute('src');
+      video.load();
+    }, { once: true });
+    toggle.addEventListener('click', () => { requested = video.paused; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', () => {
+      if (motion.matches && requested) requested = null;
+      sync();
     });
-    layer.addEventListener('pointerover', e => { const t = e.target.closest('.tile'); if (t && !t.contains(e.relatedTarget)) recolor(t, true); });
-    if (!reduce) setInterval(() => { if (visible && tiles.length) recolor(tiles[Math.random() * tiles.length | 0], false); }, 240);
-
-    /* gauge: needle follows how fast the pointer (or the page) is moving */
-    const NS = 'http://www.w3.org/2000/svg';
-    const pol = (a, r) => { const rad = a * Math.PI / 180; return [150 + r * Math.sin(rad), 150 - r * Math.cos(rad)]; };
-    const arc = (a0, a1, r, color) => {
-      const [x0, y0] = pol(a0, r), [x1, y1] = pol(a1, r);
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('class', 'g-arc');
-      p.setAttribute('stroke', color);
-      p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
-      return p;
-    };
-    const arcs = $('#g-arcs'), ticks = $('#g-ticks');
-    arcs.append(arc(-125, 20, 132, '#5fed83'), arc(22, 80, 132, '#bba00a'), arc(82, 125, 132, '#f73678'));
-    for (let i = 0; i <= 24; i++) {
-      const a = -125 + i * (250 / 24), major = i % 4 === 0;
-      const [x0, y0] = pol(a, major ? 108 : 114), [x1, y1] = pol(a, 122);
-      const l = document.createElementNS(NS, 'line');
-      l.setAttribute('class', 'g-tick' + (major ? '' : ' g-tick--minor'));
-      l.setAttribute('x1', x0.toFixed(2)); l.setAttribute('y1', y0.toFixed(2));
-      l.setAttribute('x2', x1.toFixed(2)); l.setAttribute('y2', y1.toFixed(2));
-      ticks.appendChild(l);
-    }
-
-    const needle = $('#g-needle'), read = $('#g-read'), spdEl = $('#spd'), peakEl = $('#peak');
-    let acc = 0, lx = null, ly = null, speed = 0, peak = 0, lastT = 0, lastY = scrollY, lastText = 0;
-    addEventListener('pointermove', e => {
-      if (lx !== null) acc += Math.hypot(e.clientX - lx, e.clientY - ly);
-      lx = e.clientX; ly = e.clientY;
-    }, { passive: true });
-    addEventListener('scroll', () => { acc += Math.abs(scrollY - lastY); lastY = scrollY; }, { passive: true });
-
-    const frame = t => {
-      if (!visible) return;
-      const dt = Math.max(8, t - lastT) / 1000;
-      lastT = t;
-      const inst = Math.min(9999, acc / dt);
-      acc = 0;
-      speed += (inst - speed) * (inst > speed ? 0.22 : 0.07);
-      if (speed > peak) peak = speed;
-      const a = -125 + 250 * Math.min(1, Math.sqrt(speed / 6000)) + Math.sin(t / 260) * 0.7;
-      needle.setAttribute('transform', `rotate(${a.toFixed(2)} 150 150)`);
-      if (t - lastText > 90) {
-        lastText = t;
-        read.textContent = spdEl.textContent = pad(speed);
-        peakEl.textContent = pad(peak);
-      }
-      requestAnimationFrame(frame);
-    };
-    needle.setAttribute('transform', 'rotate(-125 150 150)');
     new IntersectionObserver(([e]) => {
-      const was = visible;
       visible = e.isIntersecting;
-      if (visible && !was && !reduce) { lastT = performance.now(); acc = 0; requestAnimationFrame(frame); }
-    }).observe(band);
+      sync();
+    }).observe(video);
+    toggle.hidden = false;
   }
 
   /* ─────────────── poster artwork (drawn from each project's own data) ─────────────── */
@@ -621,6 +551,7 @@
       panel.classList.remove('is-open'); void panel.offsetWidth; panel.classList.add('is-open');
       try { history.replaceState(null, '', '#explore' + path.replace(/\/$/, '')); } catch (e) {}
       panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (from?.closest('#bramble')) frame.focus({ preventScroll: true });
     };
     const shut = () => {
       panel.hidden = true;
@@ -646,6 +577,6 @@
   }
 
   /* ─────────────── boot ─────────────── */
-  const boot = [initTheme, initTicker, initWordmarks, initViewer, initMarquee, initAgents, initIndex, initAbout, initReveals, initBand, initNav, initExplore];
+  const boot = [initTheme, initTicker, initWordmarks, initViewer, initMarquee, initAgents, initIndex, initAbout, initReveals, initShowcase, initNav, initExplore];
   boot.forEach(fn => { try { fn(); } catch (err) { console.error('[site] ' + fn.name + ' failed:', err); } });
 })();

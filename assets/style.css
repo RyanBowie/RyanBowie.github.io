@@ -19,7 +19,7 @@
   --accent-on: #fff;
   --accent-text: var(--a);
 
-  /* palette used by the bubbles, posters and hover states */
+  /* palette used by the posters and hover states */
   --c-violet: #583af7;
   --c-lav: #ae85ff;
   --c-pink: #f73678;
@@ -276,37 +276,19 @@ html.js .hero .wm .ch { animation: ch-in .9s var(--ease) backwards; animation-de
 .hero__lede { flex: 1; padding: var(--pad); font-size: clamp(19px, 2vw, 25px); line-height: 1.38; color: var(--muted); }
 .hero__right .cta2 { padding: 16px var(--pad) var(--pad); border-top: 1px solid var(--line); }
 
-/* bubbles band */
-.band { position: relative; height: clamp(210px, 26vw, 330px); overflow: hidden; border-top: 1px solid var(--line); }
-.tiles { position: absolute; inset: 0; }
-.tile { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); }
-.tile b {
-  position: absolute; inset: 0;
-  background: var(--c);
-  border-radius: 50% 50% 5% 50%;            /* tail bottom-right: a sent message */
-  scale: 1;
-  transition: background-color .45s ease, border-radius .45s var(--ease), scale .6s cubic-bezier(.2, 1.9, .4, 1);
-  animation: tile-in .7s cubic-bezier(.2, 1.4, .4, 1) backwards;
-  animation-delay: var(--d);
+/* Bellweather gameplay */
+html:has(#bramble:target) { scroll-behavior: auto; }
+.showcase { border-top: 1px solid var(--line); scroll-margin-top: var(--nav-h); }
+.showcase__screen { position: relative; width: 100%; aspect-ratio: 16 / 5; min-height: min(56.25vw, 260px); background: var(--paper-2); }
+.showcase video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.showcase__toggle { position: absolute; right: 12px; bottom: 12px; padding: 0; background: var(--paper); }
+.showcase__toggle[hidden], .showcase__toggle.is-playing .play, .showcase__toggle:not(.is-playing) .pause { display: none; }
+.showcase figcaption {
+  display: grid; grid-template-columns: 1fr clamp(220px, 22vw, 281px); align-items: center; gap: 16px;
+  padding: 16px var(--pad); border-top: 1px solid var(--line);
 }
-.tile--in b { border-radius: 50% 50% 50% 5%; } /* tail bottom-left: a received one */
-.tile.pop b { scale: .72; transition-duration: .1s; }
-@keyframes tile-in { from { scale: 0; } }
-
-.gauge { position: absolute; z-index: 2; right: clamp(8px, 3vw, 44px); top: 5%; height: 90%; aspect-ratio: 1; filter: drop-shadow(0 10px 24px rgba(10, 12, 11, .22)); }
-.g-face { fill: var(--c-night); stroke: var(--paper); stroke-width: 4; }
-.g-tick { stroke: #e9edec; stroke-width: 2; }
-.g-tick--minor { opacity: .45; }
-.g-arc { fill: none; stroke-width: 9; }
-.g-needle { fill: #fff; }
-.g-hub { fill: var(--c-pink); }
-.g-pin { fill: var(--c-night); }
-.g-read { font: 700 30px var(--mono); fill: #fff; letter-spacing: .04em; }
-.g-unit { font: 700 10px var(--mono); fill: var(--c-lav); letter-spacing: .22em; }
-
-.band__cap { display: flex; justify-content: flex-end; gap: 16px; flex-wrap: wrap; padding: 12px var(--pad); border-top: 1px solid var(--line); color: var(--muted); }
-.band__read b { color: var(--ink); }
-.band__read i { display: inline-block; width: 6px; height: 6px; margin: 0 8px 1px; background: var(--accent-fill); }
+.showcase h3 { margin-top: 4px; font-size: clamp(22px, 2.5vw, 32px); font-weight: 500; letter-spacing: -.02em; line-height: 1.12; }
+.showcase .btn { min-height: 60px; align-items: center; }
 
 /* ───────────────────────── work viewer ───────────────────────── */
 .viewer { display: grid; grid-template-columns: minmax(280px, 31%) 1fr; border-top: 1px solid var(--line); }
@@ -629,7 +611,7 @@ html.js .hero .wm .ch { animation: ch-in .9s var(--ease) backwards; animation-de
   .nav__tool { padding: 0 13px; }
   .wm { flex-direction: column; gap: .06em; }
   .cta2 { grid-template-columns: 1fr; }
-  .gauge { height: 84%; top: 14%; right: 6px; }
+  .showcase figcaption { grid-template-columns: 1fr; }
   .poster { aspect-ratio: 4 / 3; }
   .poster__art { height: 44cqw; }
 
