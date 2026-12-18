@@ -12,7 +12,7 @@ window.SITE = {
     avatar: 'assets/media/ryan-bowen.jpg',
     since: 2019
   },
-  snapshot: '2026-12-14',
+  snapshot: '2026-12-18',
 
   // Topics that scroll past in the marquee between the numbers and the repository list.
   topics: [
@@ -41,6 +41,7 @@ window.SITE = {
   },
 
   categories: {
+    series:    { label: 'series', color: '#b84e00' },
     benchmark: { label: 'benchmarks', color: '#583af7' },
     reference: { label: 'reference builds', color: '#009cff' },
     guide:     { label: 'guides', color: '#c05200' },
@@ -48,6 +49,28 @@ window.SITE = {
   },
 
   repos: [
+    {
+      name: 'odin-and-solaire',
+      title: 'Odin & Solaire',
+      desc: 'An anime series about two cats after dark. Watch each episode and explore the models, character sheets and edits behind it.',
+      lang: 'HTML', ext: '.html', cat: 'series', pushed: '2026-12-18',
+      site: '/odin-and-solaire/',
+      feature: {
+        order: -1, kicker: 'Anime series', stat: '7',
+        cap: 'cuts to get two cats, a pigeon and a snowdrift just right.',
+        blurb: 'I fell asleep at my desk. Odin and Solaire had a pigeon to deal with. Watch their first night out, then see how I fixed a hovering bird and a cat almost as tall as the door handle.',
+        facts: ['1 min 35 sec', 'Kling 4.5', '4 character sheets'],
+        art: 'frames', bg: '#ffce80', fg: '#101929', alt: '#ffffff',
+        media: {
+          label: 'Odin & Solaire',
+          tag: 'Episode 01',
+          still: '/odin-and-solaire/episodes/01/poster.jpg',
+          video: '/odin-and-solaire/episodes/01/preview.mp4',
+          live: '/odin-and-solaire/',
+          foot: ['Kling 4.5 + Codex', 'watch episode']
+        }
+      }
+    },
     {
       name: 'bellweather',
       title: 'Bellweather: Bramble & the Skyfish',
