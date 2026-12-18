@@ -56,7 +56,7 @@ window.SITE = {
       lang: 'HTML', ext: '.html', cat: 'series', pushed: '2026-12-18',
       site: '/odin-and-solaire/',
       feature: {
-        order: -1, kicker: 'Anime series', stat: '7',
+        order: -1, kicker: 'Anime series', stat: '12',
         cap: 'cuts to get two cats, a pigeon and a snowdrift just right.',
         blurb: 'I fell asleep at my desk. Odin and Solaire had a pigeon to deal with. Watch their first night out, then see how I fixed a hovering bird and a cat almost as tall as the door handle.',
         facts: ['1 min 35 sec', 'Kling 4.5', '4 character sheets'],
