@@ -345,6 +345,10 @@ html:has(#bramble:target) { scroll-behavior: auto; }
 
 /* a real clip of a project's output, framed on the poster */
 .poster__art.poster__art--clip { bottom: 3.6cqw; width: 48cqw; height: auto; }
+.poster.poster--video-only { aspect-ratio: auto; }
+.poster--video-only .poster__strip { position: static; }
+.poster--video-only .poster__art { position: static; width: 100%; height: auto; }
+.poster--video-only .clip__bar { padding: 1em 1.4em; font-size: clamp(9px, 1.55cqw, 14px); }
 .poster--clip .poster__cap { max-width: 40cqw; }
 .clip { display: flex; flex-direction: column; border: .35cqw solid var(--fg); background: var(--fg); color: var(--bg); }
 .clip__bar {

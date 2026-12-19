@@ -390,13 +390,16 @@
       if (focus) items[i].focus();
       if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: items[i].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
 
-      const len = f.stat.length;
+      const videoOnly = f.videoOnly && !!f.media;
+      const len = f.stat?.length || 0;
+      const language = videoOnly ? '' : `<span>${esc(r.lang || 'Docs')}</span>`;
+      poster.classList.toggle('poster--video-only', !!videoOnly);
       const fs = len <= 2 ? 27 : len === 3 ? 20 : len <= 6 ? 15 : 11.5;
       poster.style.cssText = `--bg:${f.bg};--fg:${f.fg};--alt:${f.alt};--fs:${fs}cqw`;
       poster.innerHTML =
-        `<div class="poster__strip"><span>${esc(f.kicker)}</span><span>${esc(r.lang || 'Docs')}</span><span>${pad(i + 1, 2)} / ${pad(n, 2)}</span></div>` +
+        `<div class="poster__strip"><span>${esc(f.kicker)}</span>${language}<span>${pad(i + 1, 2)} / ${pad(n, 2)}</span></div>` +
         (f.media ? `<div class="poster__art poster__art--clip">${clip(f.media)}</div>` : `<div class="poster__art">${ART[f.art]()}</div>`) +
-        `<div class="poster__text"><div class="poster__stat">${esc(f.stat)}</div><div class="poster__cap">${esc(f.cap)}</div></div>`;
+        (videoOnly ? '' : `<div class="poster__text"><div class="poster__stat">${esc(f.stat)}</div><div class="poster__cap">${esc(f.cap)}</div></div>`);
       poster.classList.toggle('poster--clip', !!f.media);
       if (f.media) {
         const art = $('.poster__art', poster);
