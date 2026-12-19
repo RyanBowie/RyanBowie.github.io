@@ -12,7 +12,7 @@ window.SITE = {
     avatar: 'assets/media/ryan-bowen.jpg',
     since: 2019
   },
-  snapshot: '2026-12-18',
+  snapshot: '2026-12-19',
 
   // Topics that scroll past in the marquee between the numbers and the repository list.
   topics: [
@@ -74,13 +74,13 @@ window.SITE = {
       name: 'bellweather',
       title: 'Bellweather: Bramble & the Skyfish',
       desc: 'A playable 3D cat adventure and an iterative world-building case study with GPT-6.3 Astra.',
-      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-15',
+      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-19',
       site: '/bellweather/',
       feature: {
         order: 0, kicker: 'Playable case study', stat: '30',
         cap: 'skyfish to catch. Four bells to ring. One cat on the rooftops.',
-        blurb: 'What happens when Bramble leaves the Cat Benchmarks? Find Solaire’s bowl in the teahouse, rescue Odin’s teddy fish and light the lantern festival. Built with GPT-6.3 Astra in GitHub Copilot, one round of playtesting at a time.',
-        facts: ['5 trails, 7 side quests', '4.32 MiB standalone game', 'Keyboard, touch or gamepad'],
+        blurb: 'Explore rain-slick Firefly Lane at cat height, jump across the canal and follow the lanterns through the shrine garden. Find Solaire’s bowl and rescue Odin’s teddy fish. Built with GPT-6.3 Astra in GitHub Copilot.',
+        facts: ['5 trails, 7 side quests', '9.92 MiB standalone game', 'Keyboard, touch or gamepad'],
         art: 'lanes', bg: '#c3a0ef', fg: '#180e27', alt: '#ffffff',
         media: {
           label: 'Bellweather · GPT-6.3 Astra',
