@@ -74,13 +74,13 @@ window.SITE = {
       name: 'bellweather',
       title: 'Bellweather: Bramble & the Skyfish',
       desc: 'A playable 3D cat adventure and an iterative world-building case study with GPT-6.3 Astra.',
-      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-19',
+      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-22',
       site: '/bellweather/',
       feature: {
         order: 0, kicker: 'Playable case study', stat: '30',
         cap: 'skyfish to catch. Four bells to ring. One cat on the rooftops.',
-        blurb: 'Explore rain-slick Firefly Lane at cat height, jump across the canal and follow the lanterns through the shrine garden. Find Solaire’s bowl and rescue Odin’s teddy fish. Built with GPT-6.3 Astra in GitHub Copilot.',
-        facts: ['5 trails, 7 side quests', '9.92 MiB standalone game', 'Keyboard, touch or gamepad'],
+        blurb: 'Explore rain-slick Firefly Lane at cat height, jump across the canal and climb the lantern-lit steps to the shrine. Light and shadows are baked in Blender. Find Solaire’s bowl and rescue Odin’s teddy fish. Built with GPT-6.3 Astra in GitHub Copilot.',
+        facts: ['5 trails, 7 side quests', '26 MiB standalone game', 'Keyboard, touch or gamepad'],
         art: 'lanes', bg: '#c3a0ef', fg: '#180e27', alt: '#ffffff',
         media: {
           label: 'Bellweather · GPT-6.3 Astra',
