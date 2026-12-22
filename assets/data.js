@@ -110,13 +110,13 @@ window.SITE = {
       name: 'cat-benchmarks',
       title: 'Cat Benchmarks',
       desc: 'Interactive 3D cat benchmarks: one prompt, many AI models.',
-      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-11-18',
+      lang: 'HTML', ext: '.html', cat: 'benchmark', pushed: '2026-12-22',
       site: '/cat-benchmarks/',
       feature: {
-        order: 1, kicker: 'A bit of fun', stat: '5.9/10',
-        cap: 'is the best cat so far. One prompt, thirteen models, harsh marking.',
-        blurb: 'The same one-shot prompt given to thirteen AI models at their highest reasoning setting: build a realistic interactive 3D cat with three.js, from scratch, with no other context. Each cat is scored across seven weighted criteria, and nothing has reached a 7 yet.',
-        facts: ['13 models', '7 weighted criteria', '11,995 credits across all runs'],
+        order: 1, kicker: 'A bit of fun', stat: '6.3/10',
+        cap: 'is the best cat so far, by GPT-6.3 Astra. Nineteen models, harsh marking.',
+        blurb: 'The same one-shot prompt given to nineteen AI models: build a realistic interactive 3D cat with three.js, from scratch, with no other context. Each cat is scored across seven weighted criteria, and nothing has reached a 7 yet.',
+        facts: ['19 models', '7 weighted criteria', '19,666 credits across all runs'],
         art: 'scores', bg: '#f73678', fg: '#180e27', alt: '#ffffff',
         // a real result shown on the poster instead of drawn artwork (falls back to `art` if it can't load).
         // video and still are local copies from the cat-benchmarks repo; `live` links out to the playable cat.
