@@ -21,12 +21,8 @@ window.SITE = {
     'load-testing', 'ai-agents', 'github-copilot', 'motion-graphics'
   ],
 
-  // Copilot Studio agent projects are grouped by the harness their agent runs on, one colour per harness.
-  // TO ADD THE NEW MICROSOFT COPILOT HARNESS REPO: add it to `repos` below with
-  //     agent: { harness: ['mch'], note: 'one short line' }
-  // and it appears in the agents group, its filter, the index and the colour key automatically.
-  // A repo can list both harnesses, e.g. harness: ['standard', 'mch'] (it gets a split colour bar).
-  // To rename a harness or change its colour, edit it here and nowhere else.
+  // The harness an agent project runs on shows as a coloured badge in the Work viewer.
+  // Set it on a repo with agent: { harness: ['standard'] }, ['mch'] or both.
   harnesses: {
     standard: {
       label: 'Standard harness', short: 'standard',

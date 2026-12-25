@@ -434,89 +434,10 @@
     select(0);
   }
 
-  /* ─────────────── Copilot Studio agents, grouped and coloured by harness ─────────────── */
-  function initAgents() {
-    const list = D.repos.filter(r => harnessOf(r).length);
-    const keys = Object.keys(D.harnesses);
-    const key = $('#hkey'), grid = $('#agrid');
-    $('#agents-count').textContent = `${pad(list.length, 2)} repos, ${pad(keys.length, 2)} harnesses`;
-
-    grid.innerHTML = list.map(r => {
-      const hs = harnessOf(r);
-      const cols = hs.map(k => D.harnesses[k].color);
-      // one colour for one harness, an even split when a repo covers several
-      const bar = cols.length === 1 ? cols[0]
-        : `linear-gradient(90deg, ${cols.map((c, i) => `${c} ${(i / cols.length * 100).toFixed(1)}% ${((i + 1) / cols.length * 100).toFixed(1)}%`).join(', ')})`;
-      const badges = hs.map(k => { const h = D.harnesses[k]; return `<span class="hb" style="--c:${h.color};--on:${h.on}">${esc(h.label)}</span>`; }).join('');
-      return `<article class="acard rv" data-h="${hs.join(' ')}" style="--bar:${bar}">
-        <i class="acard__bar"></i>
-        <div class="acard__body">
-          <span class="mono acard__repo">${esc(r.name)}${r.ext}</span>
-          <h3>${esc(r.title)}</h3>
-          <p class="acard__desc">${esc(r.desc)}</p>
-          ${r.agent.note ? `<p class="acard__note mono">${esc(r.agent.note)}</p>` : ''}
-        </div>
-        <div class="acard__foot">
-          <span class="acard__tags">${badges}</span>
-          <span class="acard__links">${r.site ? exploreLink(r.site, r.title, 'mini', 'details ↓') : ''}<a class="mini" href="${repoUrl(r)}" target="_blank" rel="noopener">repo ↗</a></span>
-        </div>
-      </article>`;
-    }).join('');
-
-    const count = k => list.filter(r => harnessOf(r).includes(k)).length;
-    const items = [{ k: 'all', label: 'All agent projects', blurb: 'Every Copilot Studio agent repo, whichever harness it runs on.', n: list.length, color: 'var(--ink)', on: 'var(--paper)' }]
-      .concat(keys.map(k => ({ k, label: D.harnesses[k].label, blurb: D.harnesses[k].blurb, n: count(k), color: D.harnesses[k].color, on: D.harnesses[k].on })));
-    key.innerHTML = items.map((it, i) =>
-      `<button class="hk" type="button" data-h="${it.k}" aria-pressed="${i === 0}" style="--c:${it.color};--on:${it.on}">
-        <span class="mono hk__n"><i></i>${pad(it.n, 2)} ${it.n === 1 ? 'repo' : 'repos'}</span>
-        <span class="hk__name">${esc(it.label)}</span>
-        <span class="hk__blurb">${esc(it.blurb)}</span>
-      </button>`).join('');
-
-    key.addEventListener('click', e => {
-      const b = e.target.closest('.hk');
-      if (!b) return;
-      const h = b.dataset.h;
-      $$('.hk', key).forEach(x => x.setAttribute('aria-pressed', x === b));
-      $$('.acard', grid).forEach(c => { c.hidden = h !== 'all' && !c.dataset.h.split(' ').includes(h); c.classList.add('in'); });
-    });
-  }
-
   /* ─────────────── marquee ─────────────── */
   function initMarquee() {
     const html = D.topics.map(t => `<span>${esc(t)}/</span>`).join('');
     $('#marquee').innerHTML = html + html;
-  }
-
-  /* ─────────────── repository index ─────────────── */
-  function initIndex() {
-    const box = $('#idx'), filters = $('#filters');
-    const rows = [...D.repos].sort((a, b) => b.pushed.localeCompare(a.pushed) || a.name.localeCompare(b.name));
-    $('#index-count').textContent = `${rows.length} public, snapshot ${fmtDate(D.snapshot)}`;
-
-    box.innerHTML = rows.map((r, i) => {
-      const c = D.categories[r.cat];
-      return `<div class="irow rv" data-cat="${r.cat}" data-agent="${harnessOf(r).length ? 1 : 0}" style="--c:${c.color}">
-        <span class="irow__n mono">${pad(i + 1, 2)}</span>
-        ${r.site
-          ? exploreLink(r.site, r.title, 'irow__name', `${esc(r.name)}<span class="ext">${r.ext}</span>`)
-          : `<a class="irow__name" href="${repoUrl(r)}" target="_blank" rel="noopener">${esc(r.name)}<span class="ext">${r.ext}</span></a>`}
-        <span class="irow__desc">${esc(r.desc)}</span>
-        <span class="irow__cat mono">${c.label}${harnessOf(r).length ? `<span class="irow__hs">${harnessOf(r).map(k => `<span class="irow__h"><i style="background:${D.harnesses[k].color}"></i>${esc(D.harnesses[k].short)}</span>`).join('')}</span>` : ''}</span>
-        <span class="irow__date mono">${fmtDate(r.pushed)}</span>
-        <span class="irow__links">${r.site ? exploreLink(r.site, r.title, 'mini', 'details ↓') : ''}<a class="mini" href="${repoUrl(r)}" target="_blank" rel="noopener">repo ↗</a></span>
-      </div>`;
-    }).join('');
-
-    const chips = [['all', 'all', rows.length]].concat(Object.entries(D.categories).map(([k, c]) => [k, c.label, rows.filter(r => r.cat === k).length]), [['agent', 'studio agents', rows.filter(r => harnessOf(r).length).length]]);
-    filters.innerHTML = chips.map(([k, label, count], i) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${i === 0}">${label}<b>${pad(count, 2)}</b></button>`).join('');
-    filters.addEventListener('click', e => {
-      const b = e.target.closest('.chip');
-      if (!b) return;
-      $$('.chip', filters).forEach(c => c.setAttribute('aria-pressed', c === b));
-      const f = b.dataset.cat;
-      $$('.irow', box).forEach(row => { row.hidden = f !== 'all' && (f === 'agent' ? row.dataset.agent !== '1' : row.dataset.cat !== f); row.classList.add('in'); });
-    });
   }
 
   /* ─────────────── about ─────────────── */
@@ -580,6 +501,6 @@
   }
 
   /* ─────────────── boot ─────────────── */
-  const boot = [initTheme, initTicker, initWordmarks, initViewer, initMarquee, initAgents, initIndex, initAbout, initReveals, initShowcase, initNav, initExplore];
+  const boot = [initTheme, initTicker, initWordmarks, initViewer, initMarquee, initAbout, initReveals, initShowcase, initNav, initExplore];
   boot.forEach(fn => { try { fn(); } catch (err) { console.error('[site] ' + fn.name + ' failed:', err); } });
 })();
